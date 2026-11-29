@@ -348,6 +348,7 @@ nav { height:50px; background:rgba(245,235,220,0.9); backdrop-filter:blur(20px);
   #chatMessages > div { max-width:100% !important; }
 }
 </style>
+<script src="tavern-presets.js?v=37.0"></script>
 </head>
 <body>
 
@@ -533,7 +534,7 @@ nav { height:50px; background:rgba(245,235,220,0.9); backdrop-filter:blur(20px);
   </div>
 
   <div class="footer">
-    <div class="footer-item">MYCROFT.SYS · v36.9 ✦ TRANS-FREE</div>
+    <div class="footer-item">MYCROFT.SYS · v37.0 ✦ TAVERN</div>
     <div class="footer-live"><div class="sdot sdot-on"></div><span>LIVE</span></div>
     <div class="footer-item" id="footerDate">----</div>
     <div class="footer-item" style="border:1px solid rgba(170,60,55,0.45);color:rgba(170,60,55,0.85);border-radius:3px;padding:0 7px;letter-spacing:2px;transform:rotate(-1.5deg)">CLASSIFIED · 机密</div>
@@ -5717,7 +5718,7 @@ async function callClaudeStream(systemText, contents, onChunk, opts){
 // OpenAI 兼容消息组装：GPT 可收图片 data URL；DeepSeek 调用时关闭图片块。
 function _dsMsgs(systemText, contents, allowImages){
   var msgs=[]; if(systemText) msgs.push({role:'system', content:systemText});
-  for(var i=0;i<contents.length;i++){ var c=contents[i]||{}, role=(c.role==='model'?'assistant':'user'), parts=c.parts||[], textParts=[], blocks=[], hasImage=false;
+  for(var i=0;i<contents.length;i++){ var c=contents[i]||{}, role=(c.role==='model'?'assistant':c.role==='system'?'system':'user'), parts=c.parts||[], textParts=[], blocks=[], hasImage=false;
     for(var j=0;j<parts.length;j++){ var p=parts[j]||{}; if(typeof p.text==='string'&&p.text){ textParts.push(p.text); blocks.push({type:'text',text:p.text}); } if(allowImages&&p.inline_data&&p.inline_data.data){ hasImage=true; blocks.push({type:'image_url',image_url:{url:'data:'+(p.inline_data.mime_type||'image/jpeg')+';base64,'+p.inline_data.data}}); } }
     var content=hasImage?blocks:textParts.join(''); if(!content||(Array.isArray(content)&&!content.length)) continue;
     if(msgs.length&&msgs[msgs.length-1].role===role&&role!=='system'&&typeof msgs[msgs.length-1].content==='string'&&typeof content==='string') msgs[msgs.length-1].content+='\n\n'+content;
@@ -5776,6 +5777,14 @@ function _oaiBody(model, msgs, opts, stream){
   var reasoning=/^(gpt-5|o[1-9])/.test(model||'');   // gpt-5/o 系列：新参数名、且不接受 temperature
   var b={ model:model, messages:msgs };
   if(reasoning){ b.max_completion_tokens=8192; } else { b.max_tokens=8192; b.temperature=(opts.temperature!=null?opts.temperature:1.0); }
+  var p=opts.tavernParams||{};
+  if(Number.isInteger(p.openai_max_tokens)&&p.openai_max_tokens>0){
+    b[reasoning?'max_completion_tokens':'max_tokens']=Math.min(8192,p.openai_max_tokens);
+  }
+  if(!reasoning && !/search/i.test(model||'')){
+    var limits={temperature:[0,2],top_p:[0,1],frequency_penalty:[-2,2],presence_penalty:[-2,2]};
+    Object.keys(limits).forEach(function(k){ if(Number.isFinite(p[k])&&p[k]>=limits[k][0]&&p[k]<=limits[k][1])b[k]=p[k]; });
+  }
   if(opts.web){ b.web_search_options={}; }   // ★联网：GPT 自带联网搜索（需 search 型号；不支持会报错，那时改用谷歌代查）
   if(stream) b.stream=true;
   return b;
@@ -5908,6 +5917,16 @@ async function streamReply(sys, contents, onChunk, opts){
   }
   opts.web=getWebSearch();
   if(opts.web && prov==='deepseek'){ try{ var _ex=await _geminiWebLookup(_lastUserOf(contents)); if(_ex){ sys=sys+_ex; try{ if(_lastBuildTrace) _lastBuildTrace.webFound=_ex; }catch(e){} } }catch(e){} }   // DeepSeek 没自带联网 → 谷歌代查喂进去（并记进溯源）
+  if(typeof MycTavern!=='undefined'){
+    var presets=getPromptPresets();
+    var filtered=await MycTavern.applyContextRegex(presets,contents);
+    var plan=MycTavern.build(presets,sys,filtered.history,prov);
+    if(filtered.warning)plan.warnings.push(filtered.warning);
+    sys=plan.sys; contents=plan.contents;
+    opts.tavernParams=prov==='openai'?plan.params:{};
+    var shown=contents.map(function(c){return {role:c.role==='model'?'assistant':c.role,content:(c.parts||[]).map(function(p){return p.text||'[附件]';}).join('')};});
+    MycTavern.last={provider:prov,system:sys,messages:shown,estimatedTokens:Math.ceil((sys+' '+shown.map(function(m){return m.content;}).join(' ')).replace(/[^\x00-\x7F]/g,'xxxx').length/4),warnings:plan.warnings};
+  }
   if(prov==='claude') return await callClaudeStream(sys, contents, onChunk, opts);
   if(prov==='deepseek') return await callDeepSeekStream(sys, contents, onChunk, opts);
   if(prov==='openai') return await callOpenAIStream(sys, contents, onChunk, opts);
@@ -6215,7 +6234,7 @@ function skRetrievalBarHTML(){
    绝不改「他是谁」——注入时排在人设、世界书、防火墙之后，并明确标注服从它们。
    可多开（勾上的拼在一起）、可编辑、可删、可从酒馆 JSON 导入。存 localStorage。 */
 function getPromptPresets(){ try{ var a=JSON.parse(localStorage.getItem('mcPromptPresets')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-function savePromptPresets(a){ try{ localStorage.setItem('mcPromptPresets', JSON.stringify(a||[])); }catch(e){} }
+function savePromptPresets(a){ try{ localStorage.setItem('mcPromptPresets', JSON.stringify(a||[])); }catch(e){ alert('预设保存失败。请检查浏览器剩余空间。'); throw e; } }
 function _activePresetText(){ try{ var a=getPromptPresets(),out=[]; for(var i=0;i<a.length;i++){ if(a[i]&&a[i].on&&a[i].text&&a[i].text.trim()) out.push(a[i].text.trim()); } return out.join('\n\n---\n\n'); }catch(e){ return ''; } }
 function _presetCount(){ try{ var a=getPromptPresets(),n=0; for(var i=0;i<a.length;i++){ if(a[i]&&a[i].on) n++; } return n; }catch(e){ return 0; } }
 /* 解析导入：酒馆预设 JSON（prompts[].content，跳过纯 marker）→ 拼成纯文本；否则原样当文本 */
@@ -6223,11 +6242,6 @@ function _parsePresetImport(raw){
   raw=(raw||'').trim(); if(!raw) return '';
   try{
     var j=JSON.parse(raw);
-    if(j&&Array.isArray(j.prompts)){
-      var parts=[];
-      for(var i=0;i<j.prompts.length;i++){ var p=j.prompts[i]; if(!p) continue; if(p.marker&&!p.content) continue; var c=(p.content||'').trim(); if(c) parts.push(c); }
-      if(parts.length) return parts.join('\n\n');
-    }
     if(j&&typeof j.content==='string'&&j.content.trim()) return j.content.trim();
     if(typeof j==='string') return j.trim();
   }catch(e){}
@@ -6239,6 +6253,7 @@ function _presetDelete(id){ if(!confirm('删掉这个预设？（不影响他是
 function _presetNew(){ _presetEdit(null); }
 function _presetEdit(id){
   var a=getPromptPresets(),cur=null; for(var i=0;i<a.length;i++){ if(a[i]&&a[i].id===id){ cur=a[i]; break; } }
+  if(cur&&cur.tavern){ openTavernManager(id); return; }
   var ov=document.getElementById('presetEditOverlay'); if(ov) ov.remove();
   var d=document.createElement('div'); d.id='presetEditOverlay';
   d.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
@@ -6259,6 +6274,11 @@ function _presetEdit(id){
 function _presetSaveEdit(id){
   var name=(document.getElementById('presetNameInput')||{}).value||'';
   var rawText=(document.getElementById('presetTextInput')||{}).value||'';
+  var parsed=null; try{ parsed=JSON.parse(rawText); }catch(e){}
+  if(parsed&&Array.isArray(parsed.prompts)){
+    try{ _presetImportTavern(rawText,name,id); }catch(e){ alert(e.message); }
+    return;
+  }
   var text=_parsePresetImport(rawText);
   if(!text.trim()){ alert('预设正文不能为空'); return; }
   if(!name.trim()) name='未命名预设';
@@ -6268,6 +6288,19 @@ function _presetSaveEdit(id){
   savePromptPresets(a);
   var ov=document.getElementById('presetEditOverlay'); if(ov) ov.remove();
   updatePresetChip(); openPresetSheet();
+}
+function _presetImportTavern(raw,name,id){
+  var tavern=MycTavern.parse(raw), all=getPromptPresets();
+  var item={id:id||'st'+crypto.randomUUID(),name:(name||'').trim()||'酒馆预设',on:false,tavern:tavern,original:MycTavern.copy(tavern)};
+  var index=all.findIndex(function(p){return p.id===id;});
+  if(index<0) all.push(item); else all[index]=item;
+  savePromptPresets(all); updatePresetChip(); openPresetSheet(); openTavernManager(item.id);
+}
+async function _presetImportFile(input){
+  var file=input.files[0]; if(!file)return;
+  try{ _presetImportTavern(await file.text(),file.name.replace(/\.json$/i,'')); }
+  catch(e){ alert('导入失败：'+e.message); }
+  finally{ input.value=''; }
 }
 function openPresetSheet(){
   var ov=document.getElementById('presetSheetOverlay'); if(ov) ov.remove();
@@ -6296,6 +6329,7 @@ function openPresetSheet(){
     +'<div style="font-size:11px;color:var(--text3);margin-bottom:10px;line-height:1.6">一套套写作风格，勾上的会拼在一起喂给他。<b style="color:var(--gold)">只管「怎么写」，不改「他是谁」</b>——人设 / 世界书 / 防火墙永远压在预设上面。</div>'
     +rows
     +'<button onclick="_presetNew()" style="width:100%;margin-top:14px;background:var(--gold-dim);border:1px solid var(--border2);color:var(--gold);border-radius:10px;padding:11px;font-size:13px;cursor:pointer">＋ 新建 / 粘贴预设</button>'
+    +'<label style="display:block;margin-top:12px">导入酒馆 JSON <input type="file" accept=".json,application/json" onchange="_presetImportFile(this)"></label>'
     +'</div>';
   document.body.appendChild(d);
 }
