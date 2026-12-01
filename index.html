@@ -646,7 +646,7 @@ nav { height:50px; background:rgba(245,235,220,0.9); backdrop-filter:blur(20px);
   <div class="sb-bottom"><div class="sb-nav" style="padding:0">
     <a class="sb-item" onclick="openPanel('settings');closeDrawer()"><div class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="2.5"/><path d="M7 1 L7 2.5 M7 11.5 L7 13 M1 7 L2.5 7 M11.5 7 L13 7 M2.9 2.9 L4 4 M10 10 L11.1 11.1 M11.1 2.9 L10 4 M4 10 L2.9 11.1"/></svg></div><div class="sb-label">Settings</div></a>
     <a class="sb-item" onclick="openPanel('creator');closeDrawer()"><div class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="4" cy="4" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="7" cy="10" r="2"/><line x1="4" y1="6" x2="7" y2="8"/><line x1="10" y1="6" x2="7" y2="8"/></svg></div><div class="sb-label">Creator Mode</div></a>
-    <div class="sb-item" style="opacity:0.4;cursor:default;font-size:10px"><div class="sb-icon"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="3"/></svg></div><div class="sb-label" style="font-family:'JetBrains Mono',monospace;letter-spacing:1px">v37.2 ✦ STORAGE</div></div>
+    <div class="sb-item" style="opacity:0.4;cursor:default;font-size:10px"><div class="sb-icon"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="3"/></svg></div><div class="sb-label" style="font-family:'JetBrains Mono',monospace;letter-spacing:1px">v37.5 ✦ TRANS</div></div>
   </div></div>
 </div>
 
@@ -665,7 +665,7 @@ nav { height:50px; background:rgba(245,235,220,0.9); backdrop-filter:blur(20px);
   <div class="sb-bottom"><div class="sb-nav" style="padding:0">
     <a class="sb-item" onclick="openPanel('settings')"><div class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="2.5"/><path d="M7 1 L7 2.5 M7 11.5 L7 13 M1 7 L2.5 7 M11.5 7 L13 7 M2.9 2.9 L4 4 M10 10 L11.1 11.1 M11.1 2.9 L10 4 M4 10 L2.9 11.1"/></svg></div><div class="sb-label">Settings</div></a>
     <a class="sb-item" onclick="openPanel('creator')"><div class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="4" cy="4" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="7" cy="10" r="2"/><line x1="4" y1="6" x2="7" y2="8"/><line x1="10" y1="6" x2="7" y2="8"/></svg></div><div class="sb-label">Creator Mode</div></a>
-    <div class="sb-item" style="opacity:0.4;cursor:default;font-size:10px"><div class="sb-icon"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="3"/></svg></div><div class="sb-label" style="font-family:'JetBrains Mono',monospace;letter-spacing:1px">v37.2 ✦ STORAGE</div></div>
+    <div class="sb-item" style="opacity:0.4;cursor:default;font-size:10px"><div class="sb-icon"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="3"/></svg></div><div class="sb-label" style="font-family:'JetBrains Mono',monospace;letter-spacing:1px">v37.5 ✦ TRANS</div></div>
   </div></div>
 </div>
 
@@ -811,7 +811,7 @@ nav { height:50px; background:rgba(245,235,220,0.9); backdrop-filter:blur(20px);
   </div>
 
   <div class="footer">
-    <div class="footer-item">MYCROFT.SYS · v37.2 ✦ STORAGE</div>
+    <div class="footer-item">MYCROFT.SYS · v37.5 ✦ TRANS</div>
     <div class="footer-live"><div class="sdot sdot-on"></div><span>LIVE</span></div>
     <div class="footer-item" id="footerDate">----</div>
     <div class="footer-item" style="border:1px solid rgba(170,60,55,0.45);color:rgba(170,60,55,0.85);border-radius:3px;padding:0 7px;letter-spacing:2px;transform:rotate(-1.5deg)">CLASSIFIED · 机密</div>
@@ -1053,7 +1053,7 @@ nav { height:50px; background:rgba(245,235,220,0.9); backdrop-filter:blur(20px);
     <div id="linkTab" style="display:none">
       <div class="panel-section">
         <div class="panel-section-title">✦ 每个小任务用哪个模型（各自独立）</div>
-        <div style="font-size:10px;color:var(--text3);margin-bottom:8px;line-height:1.6">下面每个后台小任务都能<b>单独</b>选模型。<b>auto</b>=只在你已经配置好的官方/中转模型中级联；显式指定后失败会直接报错，<b>不再暗中切去 Gemini 扣费</b>。翻译还可选「免费·自动翻译」（0 token）：支持时走浏览器本地，iPhone Safari 自动改走免 Key 的网络翻译（台词会发给第三方，有每日免费额度）。也可直接填 <b>relay0:任意型号</b>。</div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:8px;line-height:1.6">选「随正文生成双语」可省去第二次请求。中转可另选渠道并填写翻译专用模型 ID。免费网络翻译会发送台词给第三方，有额度限制；本机翻译需要浏览器支持。模型翻译按所选 API 计费。</div>
         <div id="jobModelBox"></div>
       </div>
       <div class="panel-section">
@@ -1663,13 +1663,16 @@ async function _forceEnLines(zhLines){   // 对称兜底：结构化翻译若把
   }catch(e){ return []; }
 }
 async function _transLines(zhLines, fullText){
-  if(jobChoice('trans')==='browser-free') return await _browserFreeTransLines(zhLines);
+  var route=jobChoice('trans');
+  if(route==='inline') throw new Error('这条旧消息没有随正文生成双语。若要补译，先在外联选择一个独立翻译渠道。');
+  if(/^relay\d+(?::.+)?$/.test(route)) return await _relayTranslateLines(zhLines,route);
+  if(route==='browser-free'||route==='browser-local') return await _browserFreeTransLines(zhLines,route);
   var schema={type:'OBJECT',properties:{lines:{type:'ARRAY',items:{type:'OBJECT',properties:{en:{type:'STRING'},zh:{type:'STRING'},bilingual:{type:'BOOLEAN'},mine:{type:'BOOLEAN'},tag:{type:'STRING'}},required:['en','zh','bilingual','mine','tag']}}},required:['lines']};
   var sys='给你一段 Mycroft 视角 RP 的全文(上下文) + 其中被引号框住的内容逐条。对每条输出：\n- mine：**只有**当这条是【Mycroft 本人当场说出口的台词（对话）】才 true。mine=false：Cael / "你" / 她 / 别人说的；以及任何不是"当场说话"的引用——概念 / 专有名词 / 标签 / 屏幕文字 / 课程或功能名 / 被引用的词（如 Curriculum、Tutorial、System、Desertion 这类）。\n- en：仅当 mine=true 时翻成自然英文【口语】（冷峻克制英伦腔，允许语气词/停顿/省略号、像真人说话）；mine=false 时 en 原样即可。不要在 en 里放任何方括号标签。\n- tag：**默认给空字符串""**。麦考夫极克制，**大多数句子都不该有标签**——只有当这句情绪【非常明显】时，才给【一个】很轻的方括号标签放句首（如 [softly] [gently] [warmly] [quietly] [dryly]，亲密温柔才用 [softly]/[warmly]）。宁可不给也不要硬塞；绝不叠标签、绝不夸张标签([shouting]/[crying]/[teasing] 等)。mine=false 时 tag 给""。\n- zh：这句的【中文】版本。**zh 这一栏永远、必须、只能是中文**（除下面专有名词例外）。原文是中文 → 原样返回；**原文是英文（他有时整句用英文说台词）→ 必须翻成自然、克制、有文学感的中文，绝对不许把英文原样抄进 zh**。例：en="Come here, Sister mine." → zh 应为「过来，小妹。」，而不是照抄英文。en="You are mine." → zh 应为「你是我的。」。【例外·保留原文不译】人名与称呼（Cael、Mycroft、麦考夫、小妹…）、专有名词与机构（MI6、Diogenes Club、Whitehall…）、代号与专业术语——这些照抄原文，不要硬译成中文。mine=false 时 zh 原样即可。\n- bilingual：句子正常→true；很短/本就是简单英文词→false。\n条数、顺序与输入完全一致。只输出 JSON。';
   var u='全文（判断谁说的、定情绪）：\n'+(fullText||'').slice(0,2200)+'\n\n逐句台词（共 '+zhLines.length+' 句）：\n'+zhLines.map(function(s,i){return (i+1)+'. '+s;}).join('\n');
-  var res;
+  var res, firstError;
   try{ var r=await jobJSON('trans', sys,u,schema); var o=(r&&r.lines)||[]; res=zhLines.map(function(s,i){ var x=o[i]||{}; return {en:(x.en||s), zh:(x.zh||s), bi:(x.bilingual!==false), mine:(x.mine!==false), tag:(x.tag||'')}; }); }
-  catch(e){ res=zhLines.map(function(s){ return {en:s, zh:s, bi:false, mine:true, tag:''}; }); }
+  catch(e){ firstError=e; res=zhLines.map(function(s){ return {en:s, zh:s, bi:false, mine:true, tag:''}; }); }
   // 双向修复：zh 仍是英文、或 en 仍是中文，都拆成纯文本任务重翻；最终仍不合格就报失败，不显示伪双语。
   try{
     var need=[], needIdx=[];
@@ -1679,23 +1682,25 @@ async function _transLines(zhLines, fullText){
     res.forEach(function(r3,i){ if(r3.mine!==false && _looksCJK(r3.en)){ needEn.push(_stripTags(r3.zh||zhLines[i]||r3.en)); needEnIdx.push(i); } });
     if(needEn.length){ var ens=await _forceEnLines(needEn); for(var k=0;k<needEnIdx.length;k++){ var en=ens[k]; if(en&&_looksLatin(en)&&!_looksCJK(en)) res[needEnIdx[k]].en=en; } }
   }catch(e){}
-  // 模型/中转偶尔把原文原样塞回来：只对失败的那几句用免费翻译补洞，不让一句坏数据拖垮整条消息。
-  try{
-    for(var fi=0;fi<res.length;fi++){
-      var fr=res[fi]; if(fr.mine===false) continue;
-      var fen=_stripTags(fr.en||''), fzh=_stripTags(fr.zh||'');
-      if(_looksCJK(fen)) fr.en=await _freeTranslateText(fzh||zhLines[fi]||fen,'zh','en');
-      if(!_looksCJK(fzh)&&_looksLatin(fzh)) fr.zh=await _freeTranslateText(fen||fzh,'en','zh');
-      fen=_stripTags(fr.en||''); fzh=_stripTags(fr.zh||'');
-      if(fen.trim()===fzh.trim()&&fen.trim().length>2){
-        if(_looksCJK(fen)) fr.en=await _freeTranslateText(fen,'zh','en');
-        else if(_looksLatin(fen)) fr.zh=await _freeTranslateText(fen,'en','zh');
-      }
-    }
-  }catch(e){}
   var check=res.map(function(x){ return {en:x.en,zh:x.zh,mine:x.mine}; });
-  if(!_voiceSegsValid(check)) throw new Error('翻译模型没有生成有效的中英双语，请重试或更换“翻译（双语）”模型');
+  if(!_voiceSegsValid(check)) throw new Error(firstError ? '所选翻译 API 请求失败：'+firstError.message : '所选模型未返回有效双语，可改选免费网络翻译');
   return res;
+}
+
+async function _relayTranslateLines(lines,route){
+  var targets=lines.map(function(text){return !_looksCJK(text)?'简体中文':'英文';});
+  var input=lines.map(function(text,i){return (i+1)+'\t'+targets[i]+'\t'+text.replace(/\s+/g,' ');}).join('\n');
+  var result=await memChat('逐条翻译到指定语言。保留编号，每行格式为 编号:译文。只输出这些行。', [{role:'user',parts:[{text:input}]}],route);
+  var translations=new Map();
+  result.split('\n').forEach(function(line){var m=/^\s*(\d+)[.:：、)\t]\s*(.+)/.exec(line);if(m)translations.set(+m[1],m[2].trim());});
+  if(lines.length===1&&!translations.has(1)&&result.trim()&&!result.trim().includes('\n')) translations.set(1,result.trim());
+  var pairs=lines.map(function(src,i){
+    var t=translations.get(i+1);
+    if(!t)throw new Error('中转模型没有返回第 '+(i+1)+' 句译文');
+    return {en:targets[i]==='英文'?t:src,zh:targets[i]==='英文'?src:t,bi:true,mine:true,tag:''};
+  });
+  if(!_voiceSegsValid(pairs))throw new Error('中转模型返回了原文或错误语种，请换一个翻译模型');
+  return pairs;
 }
 
 // 免费自动翻译：支持 Translator API 的浏览器走本地；iPhone Safari 等不支持时走 MyMemory 免 Key 接口。
@@ -1714,8 +1719,13 @@ async function _freeWebTranslate(text, from, to){
   }
   var pair=(from==='zh'?'zh-CN':'en')+'|'+(to==='zh'?'zh-CN':'en');
   var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(pair);
-  var r=await fetch(url,{method:'GET',headers:{'Accept':'application/json'}}), o=null;
-  try{o=await r.json();}catch(e){}
+  var ac=new AbortController(), timer=setTimeout(function(){ac.abort();},10000);
+  var r,o=null;
+  try{ r=await fetch(url,{method:'GET',headers:{'Accept':'application/json'},signal:ac.signal}); o=await r.json(); }
+  catch(e){ throw new Error(e.name==='AbortError'?'免费翻译请求超时':'手机未能连接免费翻译服务'); }
+  finally{ clearTimeout(timer); }
+  var returned=String(o?.responseData?.translatedText||'');
+  if(r.status===429||Number(o?.responseStatus)===429||/MYMEMORY WARNING/i.test(returned)) throw new Error('MyMemory 免费额度已用完，请切换翻译渠道或等额度恢复');
   if(!r.ok||!o||Number(o.responseStatus||200)!==200||!o.responseData) throw new Error('免费翻译服务暂时不可用（可能当日额度用完）');
   return _decodeTranslationText(o.responseData.translatedText||'');
 }
@@ -1726,20 +1736,21 @@ async function _freeTranslateText(text,from,to){
     if(!_nativeTranslator[key]) _nativeTranslator[key]=await api.create({sourceLanguage:from,targetLanguage:to});
     return await _nativeTranslator[key].translate(text);
   }
-  return await _freeWebTranslate(text,from,to);
+  throw new Error('当前浏览器没有开放本机翻译，请在外联选择「免费网络翻译」');
 }
-async function _browserFreeTransLines(lines){
-  var api=window.Translator;
+async function _browserFreeTransLines(lines, route){
+  var translate=route==='browser-local'?_freeTranslateText:_freeWebTranslate;
   var out=[];
   for(var i=0;i<lines.length;i++){
     var src=String(lines[i]||''), en=src, zh=src;
     if(_looksCJK(src)){
-      en=await _freeTranslateText(src,'zh','en');
+      en=await translate(src,'zh','en');
     }else if(_looksLatin(src)){
-      zh=await _freeTranslateText(src,'en','zh');
+      zh=await translate(src,'en','zh');
     }
     out.push({en:String(en||src),zh:String(zh||src),bi:true,mine:true,tag:''});
   }
+  if(!_voiceSegsValid(out)) throw new Error('翻译服务没有返回有效双语');
   return out;
 }
 async function _elevenSpeakTS(text, model){
@@ -1766,7 +1777,7 @@ async function _voiceTranslateMsg(m, fbKey){   // 对【任意消息对象】做
   if(!m||m.role==='user') return; var key=String(m.ts||fbKey);
   if(_voiceCurrent(key, m.text)) return;   // 已是当前文本 → 不重翻
   if(_voiceData[key]) delete _voiceData[key];   // 旧模型/旧管线/伪双语先撤下，失败时也只显示一次原文
-  var parts=_msgSegments(m.text); var lines=parts.filter(function(p){return p.type==='line';}); if(!lines.length) return;
+  var parts=_msgSegments(m.text); var lines=parts.filter(function(p){return p.type==='line';}); if(!lines.length) throw new Error('这条消息没有识别到引号内的对白');
   if(m.tr && m.tr.length && _voiceSegsValid(m.tr)){   // 归档自带的有效翻译可复用；旧的英英/中中结果自动作废重翻
     _voiceData[key]={ parts:parts, segs:m.tr.map(function(s){ return {zh:s.zh, raw:s.raw, en:s.en, tag:s.tag, mine:s.mine, url:null}; }), open:true, src:m.text, sig:_voiceTransSignature() }; return;
   }
@@ -1780,6 +1791,12 @@ async function _voiceTranslateMsg(m, fbKey){   // 对【任意消息对象】做
   _saveVoiceCacheEntry(key, m.text, segs);   // 存起来，下次进来/刷新不用重翻
 }
 async function _voiceTranslateNow(i){ return _voiceTranslateMsg(loadChat()[i], String(i)); }   // 活跃聊天按下标翻译（薄封装）
+async function chatTranslateOnly(i,button){
+  button.disabled=true; button.textContent='翻译中…';
+  try{ await _voiceTranslateNow(i); _afterVoiceUpdate(); }
+  catch(e){ alert('翻译失败：'+e.message); }
+  finally{ button.disabled=false; button.textContent='译'; }
+}
 // 归档里某条的翻译（有就返回 segs，供归档时随身带走 / 浏览时直接显示）
 function _trOf(m){ if(!m) return null; var key=String(m.ts||''); if(!key) return null;
   if(_voiceCurrent(key,m.text)) return _voiceData[key].segs.map(function(s){ return {zh:s.zh, raw:s.raw, en:s.en, tag:s.tag, mine:s.mine}; });
@@ -1797,7 +1814,7 @@ function _voiceHydrateFromCache(hist){
 }
 // 后台翻译队列：进聊天 / 新回复时，自动把最近的他消息翻好（双语默认显示）
 var _vtQueue=[], _vtBusy=false;
-function _voiceEnsureTrans(i){ if(!_canTranslate()) return; var h=loadChat(); var m=h[i]; if(!m||m.role==='user'||m.pending) return; var key=String(m.ts||i); if(_voiceCurrent(key, m.text)) return; if(!/["“「『]/.test(m.text||'')) return; if(_vtQueue.indexOf(i)<0) _vtQueue.push(i); _voiceTransPump(); }
+function _voiceEnsureTrans(i){ if(localStorage.getItem('mcAutoTranslate')!=='1'||!_canTranslate()) return; var h=loadChat(); var m=h[i]; if(!m||m.role==='user'||m.pending) return; var key=String(m.ts||i); if(_voiceCurrent(key, m.text)) return; if(!/["“「『]/.test(m.text||'')) return; if(_vtQueue.indexOf(i)<0) _vtQueue.push(i); _voiceTransPump(); }
 async function _voiceTransPump(){ if(_vtBusy||!_vtQueue.length) return; _vtBusy=true; var i=_vtQueue.shift(); try{ await _voiceTranslateNow(i); }catch(e){} finally{ _vtBusy=false; if(_vtQueue.length){ setTimeout(_voiceTransPump, 350); } else if(_curView==='chat'){ _afterVoiceUpdate(); } } }   // 整批翻完只刷新可见几条（虚拟列表下不重建整表、不跳滚动）
 // 每句台词【独立生成】一小段音频、缓存：点哪句生成哪句、立刻能单独点、重听免费、不重生成
 function _voiceStopAll(){ try{ if(_voiceAudio) _voiceAudio.pause(); }catch(e){} if(_voiceTimer){ clearTimeout(_voiceTimer); _voiceTimer=null; } }
@@ -1946,7 +1963,9 @@ var JOBS=[
 function jobChoice(k){ try{ var v=localStorage.getItem('mcJobChoice_'+k); if(k==='trans'&&!localStorage.getItem('mcTransRouteV367')){ localStorage.setItem('mcTransRouteV367','1'); if(v==='gemini-2.5-flash'){ localStorage.removeItem('mcJobChoice_trans'); v='browser-free'; } } if(v!==null&&v!=='') return v; }catch(e){} for(var i=0;i<JOBS.length;i++){ if(JOBS[i].k===k) return JOBS[i].def; } return 'auto'; }
 function setJobChoice(k,v){ try{ if(v&&v!=='') localStorage.setItem('mcJobChoice_'+k, v); else localStorage.removeItem('mcJobChoice_'+k); }catch(e){} }
 function _choiceAvailable(c){
+  if(c==='inline') return false;
   if(c==='browser-free') return typeof fetch==='function';
+  if(c==='browser-local') return true;
   var rm=/^relay(\d+)(?::(.+))?$/.exec(c||''), ri=rm?parseInt(rm[1],10):-1; if(ri>=0) return _hasRelay(ri) && !!(rm[2]||getRelaySlot(ri).model);
   if(c==='claude') return _hasClaude(); if(c==='deepseek') return _hasDeepSeek(); if(c==='openai') return _hasOpenAI();
   if(/^claude[-:]/.test(c||'')) return _hasClaude(); if(/^deepseek[-:]/.test(c||'')) return _hasDeepSeek(); if(/^(?:openai:|gpt-)/.test(c||'')) return _hasOpenAI();
@@ -1957,16 +1976,46 @@ function _choiceAvailable(c){
 function _canTranslate(){ return _choiceAvailable(jobChoice('trans')); }
 async function jobChat(k, sys, contents){ return await memChat(sys, contents, jobChoice(k)); }   // 该任务的纯文本调用（按它自己选的模型 + 兜底级联）
 async function jobJSON(k, sys, user, schema){ return await memJSON(sys, user, schema, jobChoice(k)); }   // 该任务的 JSON 调用
+function saveCustomTranslationRoute(){
+  var route=document.getElementById('transCustomRoute').value.trim();
+  var relay=document.getElementById('transRelaySlot').value;
+  if(relay&&route) route=relay+':'+route;
+  if(!_choiceAvailable(route)){ alert('请填写已配置的模型路由，例如 relay0:模型 ID'); return; }
+  try{ localStorage.setItem('mcJobChoice_trans',route); renderJobModels(); }
+  catch(e){ alert('翻译设置没保存：浏览器存储空间不足'); }
+}
+async function loadTranslationModelList(button){
+  var channel=document.getElementById('transRelaySlot'), list=document.getElementById('transModels');
+  var provider=channel.value||'gemini';
+  button.disabled=true;
+  try{
+    var models=await fetchModels(provider);
+    if(channel.value&&channel.value!==provider||!list.isConnected)return;
+    list.replaceChildren();
+    models.forEach(function(id){ var opt=document.createElement('option');opt.value=id;list.appendChild(opt); });
+    button.textContent=models.length?'已载入 '+models.length+' 个型号':'未返回列表，可手填';
+  }finally{button.disabled=false;}
+}
+function changeJobRoute(key,route){
+  try{ localStorage.setItem('mcJobChoice_'+key,route); }
+  catch(e){ alert('模型设置没保存：浏览器存储空间不足'); }
+  renderJobModels();
+}
 function renderJobModels(){   // 外联里每任务一个下拉
   var box=document.getElementById('jobModelBox'); if(!box) return;
-  var opts=[['auto','自动·级联'],['claude','Claude'],['deepseek','DeepSeek'],['openai','GPT'],['gemini-3-flash-preview','Gemini 3 Flash'],['gemini-2.5-flash','Gemini 2.5 Flash'],['gemini-2.5-pro','Gemini 2.5 Pro'],['deepseek-v4-pro','DeepSeek V4 Pro']];
+  var opts=[['auto','自动·级联'],['claude','Claude'],['deepseek','DeepSeek'],['openai','GPT'],['gemini-3.1-flash-lite','Gemini 3.1 Flash-Lite'],['gemini-3.5-flash-lite','Gemini 3.5 Flash-Lite'],['gemini-3-flash-preview','Gemini 3 Flash'],['gemini-2.5-flash','Gemini 2.5 Flash'],['gemini-2.5-pro','Gemini 2.5 Pro'],['deepseek-v4-pro','DeepSeek V4 Pro']];
   for(var ri=0;ri<RELAY_N;ri++){ var rs=getRelaySlot(ri); if(_hasRelay(ri)&&rs.model) opts.push(['relay'+ri,'中转 · '+_relayName(ri)+' · '+rs.model]); }
-  box.innerHTML=JOBS.map(function(j){ var cur=jobChoice(j.k), localOpts=opts.slice(); if(j.k==='trans') localOpts.unshift(['browser-free','免费·自动翻译（0 token）']);
+  box.innerHTML=JOBS.map(function(j){ var cur=jobChoice(j.k), localOpts=opts.slice(); if(j.k==='trans') localOpts.unshift(['inline','随正文生成双语（单次请求）'],['browser-free','免费网络翻译（免 Key）'],['browser-local','浏览器本机（免 Key）']);
     var sel=localOpts.map(function(o){ return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('');
     if(!localOpts.some(function(o){ return o[0]===cur; })) sel='<option value="'+chatEsc(cur)+'" selected>'+chatEsc(cur)+'（自定义）</option>'+sel;
-    var custom=(j.k==='trans')?'<div style="font-size:9px;color:var(--text4);margin:-2px 0 4px">高级·自定义路由（不是第二个选择框）：普通使用只选上面的下拉框。</div><input list="transModelRoutes" value="'+chatEsc(cur)+'" onchange="setJobChoice(\'trans\',this.value.trim());renderJobModels()" placeholder="例：relay0:具体型号" style="width:100%;box-sizing:border-box;margin:0 0 8px;background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:6px 9px;color:var(--text2);font-size:10px;outline:none"><datalist id="transModelRoutes"><option value="browser-free"><option value="relay0:"><option value="relay1:"><option value="relay2:"><option value="claude:"><option value="deepseek:"><option value="openai:"></datalist>':'';
+    var custom='';
+    if(j.k==='trans'){
+      var relayMatch=/^relay(\d+):(.+)$/.exec(cur), relays='';
+      for(var i=0;i<RELAY_N;i++) if(_hasRelay(i)) relays+='<option value="relay'+i+'"'+(relayMatch&&+relayMatch[1]===i?' selected':'')+'>'+chatEsc(_relayName(i))+'</option>';
+      custom='<details><summary>指定翻译专用模型</summary><label>渠道 <select id="transRelaySlot" onchange="document.getElementById(\'transModels\').replaceChildren()"><option value="">官方 API（输入完整型号）</option>'+relays+'</select></label> <label>模型 ID <input id="transCustomRoute" list="transModels" value="'+chatEsc(relayMatch?relayMatch[2]:'')+'" placeholder="从中转站复制模型 ID"></label> <button type="button" onclick="saveCustomTranslationRoute()">应用到翻译</button><datalist id="transModels"></datalist> <button type="button" onclick="loadTranslationModelList(this)">读取该渠道型号</button><p>只保存翻译模型，不改主聊天模型。</p></details><label><input type="checkbox" onchange="localStorage.setItem(\'mcAutoTranslate\',this.checked?\'1\':\'0\')" '+(localStorage.getItem('mcAutoTranslate')==='1'?'checked':'')+'> 自动翻译聊天（会消耗所选渠道额度）</label>';
+    }
     return '<label style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:12px;color:var(--text2)"><span style="flex:1;min-width:0">'+chatEsc(j.label)+'</span>'
-      +'<select onchange="setJobChoice(\''+j.k+'\',this.value);renderJobModels()" style="flex-shrink:0;background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:5px 9px;color:var(--text2);font-family:\'Noto Serif SC\',serif;font-size:11px;outline:none;cursor:pointer;max-width:54%">'+sel+'</select></label>'+custom;
+      +'<select onchange="changeJobRoute(\''+j.k+'\',this.value)" style="flex-shrink:0;background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:5px 9px;color:var(--text2);font-family:\'Noto Serif SC\',serif;font-size:11px;outline:none;cursor:pointer;max-width:54%">'+sel+'</select></label>'+custom;
   }).join('');
 }
 // ===== Gemini 3.x 是「思考型」模型：回话前先想很久，想的时候一个可见的字都不吐 =====
@@ -5622,7 +5671,8 @@ function _msgTools(i, isUser, fav){
     +_toolBtn('chatToggleMenu('+i+')','更多',_SVG_DOTS,false)
     +'<span id="chatMenu'+i+'" style="display:none;position:absolute;bottom:130%;'+(isUser?'right:0':'left:0')+';background:var(--s1);border:1px solid var(--border2);border-radius:11px;padding:4px;box-shadow:0 8px 26px rgba(0,0,0,0.34);white-space:nowrap;z-index:60;min-width:104px">'+menu+'</span>'
   +'</span>';
-  return '<div style="display:flex;gap:2px;align-items:center;'+(isUser?'justify-content:flex-end;':'')+'padding:1px 0;margin-top:1px">'+favBtn+regenBtn+speakBtn+copyBtn+more+'</div>';
+  var translateBtn=isUser?'':'<button type="button" onclick="chatTranslateOnly('+i+',this)" title="只显示双语">译</button>';
+  return '<div style="display:flex;gap:2px;align-items:center;'+(isUser?'justify-content:flex-end;':'')+'padding:1px 0;margin-top:1px">'+favBtn+regenBtn+translateBtn+speakBtn+copyBtn+more+'</div>';
 }
 function chatToggleMenu(i){ var open=document.getElementById('chatMenu'+i); var wasOpen=open&&open.style.display==='block'; document.querySelectorAll('[id^="chatMenu"]').forEach(function(m){ m.style.display='none'; }); if(open&&!wasOpen) open.style.display='block'; }
 function chatFav(i){ var h=loadChat(); if(i<0||i>=h.length) return; h[i].fav=!h[i].fav; saveChat(h); renderChat(); }
@@ -6259,6 +6309,7 @@ async function _geminiWebLookup(query){   // 用谷歌搜索代查（给 DeepSee
 }
 async function streamReply(sys, contents, onChunk, opts){
   opts=opts||{};
+  if(jobChoice('trans')==='inline') sys+='\n\n双语显示要求：叙述保持原格式。每句英文对白后紧接一行括号内的简体中文译文，例如 "Come here."\n（过来。）\n只翻对白，不复述整段叙述。这个格式不改变人物设定或情节。';
   var prov=opts.provider||getActiveProvider();
   if(prov==='deepseek'&&_lastUserHasImage(contents)){
     if(!getApiKey()) throw new Error('DeepSeek 不能看图；请在 Settings 填 Gemini key，或切到 GPT / Claude');
